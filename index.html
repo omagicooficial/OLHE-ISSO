@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dezembrou</title>
+
+    <style>
+        /* Importação das fontes */
+        @font-face {
+            font-family: "Astrale Couture";
+            src: url("AstraleCouture.ttf");
+        }
+        @font-face {
+            font-family: "Galter";
+            src: url("Galter.ttf");
+        }
+        @font-face {
+            font-family: "Sunlight Dreams";
+            src: url("SunlightDreams.ttf");
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            background: #f6f3e7 url("papel-textura.jpg") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+        }
+
+        /* CONTAINERS DAS 2 TELAS */
+        .tela {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #f6f3e7 url("papel-textura.jpg") center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Tela inicial visível */
+        #tela1 {
+            display: flex;
+        }
+
+        /* Transições suaves */
+        .fade {
+            animation: fade 0.6s ease-in-out forwards;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Tela 1 */
+        h1 {
+            font-family: "Astrale Couture";
+            font-size: 4rem;
+            margin: 0;
+        }
+
+        .subtext {
+            font-family: "Times New Roman", serif;
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 40px;
+            background: #001f3f;
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: "Galter";
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tela 2 */
+        .mensagem {
+            width: 85%;
+            max-width: 900px;
+            font-family: "Sunlight Dreams";
+            font-size: 1.8rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TELA 1 -->
+    <div id="tela1" class="tela">
+        <h1>DEZEMBROU!</h1>
+        <p class="subtext">clique aqui para ver uma mensagem</p>
+        <button onclick="mostrarTela2()">AKI!</button>
+    </div>
+
+    <!-- TELA 2 -->
+    <div id="tela2" class="tela" style="display:none;">
+        <div class="mensagem fade">
+            <p>
+                Quero que você receba estas palavras como se eu estivesse aí, falando diretamente com você.
+                Que este novo mês traga leveza, prosperidade e muitas vendas.
+                Sei da sua força, do seu talento e da capacidade que você tem de transformar desafios em resultados reais.
+            </p>
+
+            <p>
+                Vendas exige coragem, presença e resiliência, e você carrega tudo isso em você.
+                Que este mês traga reconhecimento, metas batidas e aquela sensação boa de que você está exatamente onde deveria estar.
+            </p>
+
+            <p>
+                Que você se sinta acolhido, motivado e valorizado.
+                Você faz a diferença, e eu acredito no seu potencial.
+            </p>
+
+            <p>
+                Um ótimo mês para você.
+                <br><br>
+                Com verdade,<br>
+                André Schmidt
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function mostrarTela2() {
+            document.getElementById("tela1").style.display = "none";
+            document.getElementById("tela2").style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
